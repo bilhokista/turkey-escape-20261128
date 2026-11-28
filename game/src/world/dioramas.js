@@ -31,7 +31,7 @@ function buildDiningRoom(scene) {
   room.add(part('box', [18, 1.4, 0.5], 0x5a3a22, [0, 0.7, 4.4]));
   room.add(part('box', [0.4, 7, 14], 0x7a2c1e, [7.5, 3.5, 0]));
   room.add(part('box', [0.4, 7, 14], 0x7a2c1e, [-7.5, 3.5, 0]));
-  const banner = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 1.3), toon(0xffffff, { map: signTexture(['HAPPY THANKSGIVING!'], '#e9a23a', '#7a2a1a') }));
+  const banner = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 1.3), toon(0xffffff, { map: signTexture(['HAPPY THANKSGIVING!'], '#e9a23a', '#7a2a1a', 1024, 256) }));
   banner.position.set(-0.9, 4.7, 4.38);
   banner.rotation.y = Math.PI;
   room.add(banner);

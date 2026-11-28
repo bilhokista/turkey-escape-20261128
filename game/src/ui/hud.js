@@ -142,29 +142,39 @@ export function createHud(root) {
     flashLayer.style.background = `rgba(${flashColor},${Math.max(0, 0.45 - flashAge * 1.2).toFixed(3)})`;
   }
 
+  // The last value written to each element, so a frame only touches what changed.
+  const written = new Map();
+  function write(node, key, value, apply) {
+    if (written.get(key) === value) return;
+    written.set(key, value);
+    apply(node, value);
+  }
+  const setText = (node, value) => { node.textContent = value; };
+  const setHtml = (node, value) => { node.innerHTML = value; };
+
   /** Redraw from the run's view of things. */
   function update(view) {
     hud.hidden = false;
-    score.textContent = view.score.toLocaleString('en-US');
-    combo.textContent = view.multiplier > 1 ? `COMBO x${view.multiplier}` : '';
+    write(score, 'score', view.score.toLocaleString('en-US'), setText);
+    write(combo, 'combo', view.multiplier > 1 ? `COMBO x${view.multiplier}` : '', setText);
     combo.style.visibility = view.multiplier > 1 ? 'visible' : 'hidden';
-    best.textContent = `BEST ${view.best.toLocaleString('en-US')}`;
+    write(best, 'best', `BEST ${view.best.toLocaleString('en-US')}`, setText);
     const stage = STAGES[view.stageIndex];
-    stageName.textContent = `STAGE ${view.stageIndex + 1}/4 · ${stage.name.toUpperCase()}`;
+    write(stageName, 'stage', `STAGE ${view.stageIndex + 1}/4 · ${stage.name.toUpperCase()}`, setText);
     segments.forEach((seg, i) => seg.classList.toggle('done', i < view.stageIndex));
     segments.forEach((seg, i) => seg.classList.toggle('now', i === view.stageIndex));
     marker.style.left = `${(escapeProgress(view.tomZ) * 100).toFixed(2)}%`;
     chaser.style.left = `${(escapeProgress(view.farmerZ) * 100).toFixed(2)}%`;
     chaser.className = `hud-chaser state-${view.farmerState.toLowerCase()}`;
-    distance.innerHTML = `<b>${Math.max(0, Math.ceil(view.metresLeft))} m</b> to freedom`;
+    write(distance, 'distance', `<b>${Math.max(0, Math.ceil(view.metresLeft))} m</b> to freedom`, setHtml);
     featherIcons.forEach((icon, i) => icon.classList.toggle('lost', i >= view.lives));
     farmerState.className = `hud-farmer state-${view.farmerState.toLowerCase()}`;
-    farmerState.innerHTML = `<span>FARMER</span> ${STATE_LABELS[view.farmerState] ?? view.farmerState}`;
+    write(farmerState, 'farmer', `<span>FARMER</span> ${STATE_LABELS[view.farmerState] ?? view.farmerState}`, setHtml);
     suspicion.style.visibility = view.farmerState === 'PATROL' || view.farmerState === 'SEARCHING' ? 'visible' : 'hidden';
     suspicion.firstChild.style.width = `${Math.round(Math.min(1, view.suspicion) * 100)}%`;
     staminaBar.firstChild.style.width = `${Math.round(view.stamina)}%`;
     staminaBar.classList.toggle('tired', view.exhausted);
-    prompt.textContent = view.prompt ?? '';
+    write(prompt, 'prompt', view.prompt ?? '', setText);
     prompt.style.visibility = view.prompt ? 'visible' : 'hidden';
     hiddenBadge.style.visibility = view.hidden ? 'visible' : 'hidden';
     vignette.className = `hud-vignette ${view.hidden ? 'is-hidden' : ''} ${view.danger ? 'is-danger' : ''}`;

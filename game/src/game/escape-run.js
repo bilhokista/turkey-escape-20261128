@@ -283,6 +283,11 @@ export function createEscapeRun({ scene, level, random, effects }) {
       },
     });
 
+    // With the farmer on his tail, Tom keeps glancing back over his shoulder.
+    const close = (farmer.state === 'CHASING' || farmer.state === 'CORNERING') && flatDistance(farmer.x, farmer.z, tom.x, tom.z) < 8;
+    const wantGlance = close && Math.sin(run.time * 2.6) > 0.55 ? 1 : 0;
+    tom.glance += (wantGlance - tom.glance) * Math.min(1, dt * 12);
+
     // Sneaking past a patrolling farmer without being noticed is worth something.
     if (!run.snuckPast && farmer.state === 'PATROL' && farmer.suspicion < 0.35 && tom.z > farmer.z + 4 && tom.z < farmer.z + 12) {
       run.snuckPast = true;

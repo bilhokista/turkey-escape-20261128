@@ -23,8 +23,8 @@ export function createCameraRig(camera) {
   function frame(x, z, farmerZ) {
     // Pull back a little when the farmer is close behind, so his lunge is on screen.
     const pull = farmerZ === null ? 0 : Math.max(0, Math.min(3, 6 - (z - farmerZ)) * 0.5);
-    wanted.set(x * 0.45, 8.6 + pull * 0.6, z - 9.0 - pull);
-    look.set(x * 0.7, 0.6, z + 6.5);
+    wanted.set(x * 0.5, 6.9 + pull * 0.6, z - 7.0 - pull);
+    look.set(x * 0.75, 0.7, z + 6.5);
   }
 
   function apply(time) {

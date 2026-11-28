@@ -109,7 +109,7 @@ export function createTurkeyModel() {
 
   /**
    * Pose for a moment. state: { time, speed (0..1 of dash speed), airborne, flap, dashing,
-   * hidden, hurt, mode } where mode may be 'run' (default), 'platter', 'victory' or 'peek'.
+   * hidden, hurt, lookBack (0..1), mode } where mode may be 'run' (default), 'platter' or 'victory'.
    */
   function pose(state) {
     const t = state.time ?? 0;
@@ -203,8 +203,15 @@ export function createTurkeyModel() {
     const lean = state.dashing ? 0.42 : speed * 0.22;
     body.rotation.x += lean;
     head.position.z = 0.55 + Math.sin(stride * 2) * 0.06 * swing + (state.dashing ? 0.08 : 0);
-    tail.scale.set(state.dashing ? 0.8 : 1, state.dashing ? 0.85 : 1, 1);
+    tail.scale.set(state.dashing ? 0.72 : 1, state.dashing ? 0.78 : 1, 1);
     tail.rotation.x = -0.32 - (state.dashing ? 0.55 : 0);
+    if (state.lookBack > 0) {
+      // A panicked glance over the shoulder at whoever is chasing: eyes wide, head whipped round.
+      head.rotation.y = state.lookBack * 2.5;
+      head.rotation.x = -0.25 * state.lookBack;
+      head.position.y = 1.68 + 0.12 * state.lookBack;
+      for (const eye of parts.eyes) eye.scale.setScalar(1 + 0.45 * state.lookBack);
+    }
     if (state.hurt) {
       for (const eye of parts.eyes) eye.scale.set(1.4, 1.4, 1);
       body.rotation.z += Math.sin(t * 40) * 0.12;

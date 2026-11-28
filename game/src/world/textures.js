@@ -70,7 +70,7 @@ export function tileTexture() {
     const n = 4;
     for (let y = 0; y < n; y += 1) {
       for (let x = 0; x < n; x += 1) {
-        ctx.fillStyle = (x + y) % 2 === 0 ? '#f3e4c4' : '#c8643c';
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#f1e2c2' : '#d68a5e';
         ctx.fillRect((x * w) / n, (y * h) / n, w / n, h / n);
       }
     }
@@ -139,9 +139,9 @@ export function sidingTexture(base = '#a8322a') {
   }, 8, 1);
 }
 
-/** A hand-painted wooden sign with bold lettering. */
-export function signTexture(lines, background = '#8a5a30', ink = '#fff4d6') {
-  const texture = paint(512, 256, (ctx, w, h) => {
+/** A hand-painted wooden sign with bold lettering, painted at `width` x `height` pixels. */
+export function signTexture(lines, background = '#8a5a30', ink = '#fff4d6', width = 512, height = 256) {
+  const texture = paint(width, height, (ctx, w, h) => {
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = 'rgba(0,0,0,0.18)';

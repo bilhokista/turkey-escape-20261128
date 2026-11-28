@@ -31,8 +31,8 @@ function stagePlay(ctx) {
   game.run.lives = 2;
   game.run.elapsed = 96;
   Object.assign(game.scoring.state, { score: 18740, combo: 7, multiplier: 3, corn: 23, comboTimer: 2 });
-  placeTom(game, -4.4, 445.7, { y: 1.05, vy: 0.5, onGround: false, fluttering: true, vx: -0.3, vz: 11.8, dashing: true, stamina: 54, facing: -0.05 });
-  placeFarmer(game, -0.6, 442.0, 'CHASING', { speed: 7.7, facing: -0.95, suspicion: 1 });
+  placeTom(game, -4.4, 445.7, { y: 1.05, vy: 0.5, onGround: false, fluttering: true, vx: -7.2, vz: 9.3, dashing: true, stamina: 54, facing: -0.85, glance: 0.55 });
+  placeFarmer(game, -0.7, 443.4, 'CHASING', { speed: 7.7, facing: -1.0, suspicion: 1 });
   game.ovens.blastNear(452, time, 0.55);
   game.ovens.update(1 / 60, time, game.tom, quiet, null);
   for (let i = 0; i < 26; i += 1) {

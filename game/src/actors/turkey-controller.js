@@ -29,6 +29,7 @@ export function createTurkey(scene) {
     nearHide: null,
     invuln: 0,
     hurt: 0,
+    glance: 0,
     slowedBy: null,
     maxZ: 0,
     stepClock: 0,
@@ -39,7 +40,7 @@ export function createTurkey(scene) {
     Object.assign(tom, {
       x, z, y: 0, vx: 0, vz: 0, vy: 0, facing: 0,
       stamina: TURKEY.staminaMax, exhausted: false, dashing: false, fluttering: false,
-      onGround: true, hidden: false, hideSpot: null, nearHide: null, invuln: 0, hurt: 0,
+      onGround: true, hidden: false, hideSpot: null, nearHide: null, invuln: 0, hurt: 0, glance: 0,
       slowedBy: null, maxZ: z, stepClock: 0,
     });
     model.root.visible = true;
@@ -214,6 +215,7 @@ export function createTurkey(scene) {
       dashing: tom.dashing,
       hidden: tom.hidden,
       hurt: tom.hurt > 0,
+      lookBack: tom.glance,
     });
     root.scale.setScalar(TOM_SCALE);
   }

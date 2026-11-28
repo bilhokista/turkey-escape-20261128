@@ -1,0 +1,7 @@
+node_modules/
+out/
+out-*/
+.dev/
+.dev-shots/
+*.log
+.DS_Store

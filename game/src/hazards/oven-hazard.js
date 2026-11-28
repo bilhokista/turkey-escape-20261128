@@ -95,6 +95,18 @@ export function createOvens(scene, level, random) {
     }
   }
 
+  /** Whether a blast is roaring over (x, z) right now: the farmer can be lured through one. */
+  function blastsAt(x, z, time) {
+    for (const oven of ovens) {
+      if (Math.abs(oven.def.z - z) > HALF_BAND + 0.3) continue;
+      const [phase, progress] = phaseAt(oven, time);
+      if (phase !== 'blast') continue;
+      const tipX = oven.front - oven.def.side * REACH * Math.min(1, progress * 4 + 0.2);
+      if (x > Math.min(oven.front, tipX) - 0.3 && x < Math.max(oven.front, tipX) + 0.3) return true;
+    }
+    return false;
+  }
+
   /** Force each oven's phase so that `time` shows a blast at the oven nearest z (screenshots). */
   function blastNear(z, time, progress = 0.6) {
     let best = null;
@@ -103,5 +115,5 @@ export function createOvens(scene, level, random) {
     return best;
   }
 
-  return { ovens, update, blastNear };
+  return { ovens, update, blastNear, blastsAt };
 }

@@ -26,8 +26,9 @@
   - **Hide** in hay bales, behind flour sacks, under tablecloths and in berry bushes, with your tail feathers sticking out.
   - Running past a hen makes it squawk, which brings the farmer over.
   - If he *sees* you dive into a hiding place, he will check that spot, so get out.
+- **Turn his traps on him.** The hazards hurt the farmer too. Lead him through an oven blast, a skidding knife or a runaway barrel and he goes down seeing stars (HIS BEARD'S ON FIRE!, BOWLED HIM OVER!).
 - **Three feathers.** A knife, the oven, a barrel or his grab each cost one. Lose the last and you are the main course. Cross the freedom line and you are free.
-- **Points for nerve.** You score for distance and corn, and for tricks: CLOSE SHAVE, FEATHER-THIN, KNIFE HOP, LEAPFROG, DODGED, SNUCK PAST and SHOOK HIM OFF. Tricks build a combo multiplier. Your best score is saved, and each run ends with a rank, from *Giblet Gravy* to *Legend of the Woods*.
+- **Points for nerve.** You score for distance and corn, and for tricks: CLOSE SHAVE, FEATHER-THIN, KNIFE HOP, LEAPFROG, DODGED, SNUCK PAST, SHOOK HIM OFF, and catching the farmer in a hazard. Tricks build a combo multiplier. Your best score is saved, and each run ends with a rank, from *Giblet Gravy* to *Legend of the Woods*.
 - **Sound with no sound files.** Gobbles, footsteps, the alert sting, knife whooshes, the oven roar, a slide-whistle faceplant, a sad trombone and a looping hoedown are all synthesized with WebAudio. The music speeds up during a chase and hushes while you hide.
 
 ## Controls

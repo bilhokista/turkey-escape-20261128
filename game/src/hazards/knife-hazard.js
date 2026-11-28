@@ -219,6 +219,17 @@ export function createKnives(scene, level, random) {
     }
   }
 
+  /** Whether a skidding knife is under (x, z): the farmer trips on them too. */
+  function sliderAt(x, z) {
+    for (const s of sliders) {
+      if (!s.active || Math.abs(s.z - z) > 1.6) continue;
+      const hx = Math.cos(s.angle) * SLIDE_LENGTH / 2;
+      const hz = -Math.sin(s.angle) * SLIDE_LENGTH / 2;
+      if (pointSegmentDistance(x, z, s.x - hx, s.z - hz, s.x + hx, s.z + hz) < 0.8) return true;
+    }
+    return false;
+  }
+
   function clear() {
     for (const s of sliders) {
       s.active = false;
@@ -246,5 +257,5 @@ export function createKnives(scene, level, random) {
     return s;
   }
 
-  return { update, telegraphThrow, throwKnife, clear, placeSlider, lanes, sliders, thrown };
+  return { update, telegraphThrow, throwKnife, clear, placeSlider, sliderAt, lanes, sliders, thrown };
 }

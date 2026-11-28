@@ -84,6 +84,16 @@ export function createRollers(scene, level, random) {
     }
   }
 
+  /** The kind of roller ('pumpkin' or 'barrel') bowling through (x, z), or null. */
+  function rollerAt(x, z, radius) {
+    for (const kind of ['pumpkin', 'barrel']) {
+      for (const r of pools[kind]) {
+        if (r.active && Math.abs(r.x - x) < r.r + radius && Math.abs(r.z - z) < r.r + radius) return kind;
+      }
+    }
+    return null;
+  }
+
   function clear() {
     for (const kind of ['pumpkin', 'barrel']) {
       for (const r of pools[kind]) {
@@ -93,5 +103,5 @@ export function createRollers(scene, level, random) {
     }
   }
 
-  return { update, clear };
+  return { update, clear, rollerAt };
 }

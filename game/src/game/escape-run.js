@@ -21,6 +21,14 @@ const HIT_WORDS = {
   barrel: 'BOWLED OVER!',
 };
 
+/** What the popup says when the farmer runs into a hazard Tom led him through. */
+const FARMER_HIT_WORDS = {
+  oven: "HIS BEARD'S ON FIRE!",
+  knife: 'HE TRIPPED ON A KNIFE!',
+  pumpkin: "PUMPKIN'D HIM!",
+  barrel: 'BOWLED HIM OVER!',
+};
+
 const END_WORDS = {
   farmer: 'Farmer Grubb grabbed you by the drumstick.',
   found: 'Farmer Grubb found your hiding spot.',
@@ -219,6 +227,19 @@ export function createEscapeRun({ scene, level, random, effects }) {
     }
   }
 
+  /** The hazards hurt the farmer too: lead him through one and he goes down seeing stars. */
+  function trapTheFarmer() {
+    if (farmer.state === 'STUNNED' || farmer.state === 'PATROL') return;
+    const cause = ovens.blastsAt(farmer.x, farmer.z, run.time) ? 'oven'
+      : knives.sliderAt(farmer.x, farmer.z) ? 'knife'
+        : rollers.rollerAt(farmer.x, farmer.z, 0.6);
+    if (!cause) return;
+    farmerAgent.stun(FARMER.stunSeconds + 0.8, emit);
+    effects.burst(cause === 'oven' ? 'ember' : 'star', farmer.x, 1.8, farmer.z, 12, 3);
+    popup(FARMER_HIT_WORDS[cause], scoring.trick(SCORE.farmerHazard), 'trick');
+    show('faceplant', {});
+  }
+
   function collectCorn() {
     for (const cob of level.corn) {
       if (cob.taken || Math.abs(cob.z - tom.z) > 1.3) continue;
@@ -297,6 +318,7 @@ export function createEscapeRun({ scene, level, random, effects }) {
     if (run.stageIndex >= 2 || tom.z > STAGES[2].startZ - 30) ovens.update(dt, run.time, tom, emit, effects);
     knives.update(dt, run.time, tom, emit, run.stageIndex >= 2 && tom.z < STAGES[3].startZ);
     rollers.update(dt, tom, emit);
+    trapTheFarmer();
     chickens.update(dt, run.time, tom, emit);
     collectCorn();
     scoring.addDistance(tom.maxZ);

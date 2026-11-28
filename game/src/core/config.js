@@ -72,6 +72,7 @@ export const SCORE = {
   dodgeLunge: 400,
   shookOff: 300,
   sneakPast: 350,
+  farmerHazard: 500,
   stageClear: 1000,
   escaped: 5000,
   perLifeLeft: 1500,

@@ -152,8 +152,13 @@ export function signTexture(lines, background = '#8a5a30', ink = '#fff4d6') {
     ctx.fillStyle = ink;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const size = lines.length > 1 ? 92 : 120;
-    ctx.font = `900 ${size}px "Trebuchet MS", "DejaVu Sans", Arial, sans-serif`;
+    // The biggest lettering that still fits the board's widest line.
+    let size = lines.length > 1 ? 92 : 120;
+    const fontAt = (px) => `900 ${px}px "Trebuchet MS", "DejaVu Sans", Arial, sans-serif`;
+    ctx.font = fontAt(size);
+    const widest = Math.max(...lines.map((line) => ctx.measureText(line).width));
+    if (widest > w - 60) size = Math.floor(size * ((w - 60) / widest));
+    ctx.font = fontAt(size);
     lines.forEach((line, i) => {
       const y = h / 2 + (i - (lines.length - 1) / 2) * size * 1.05;
       ctx.lineWidth = 10;

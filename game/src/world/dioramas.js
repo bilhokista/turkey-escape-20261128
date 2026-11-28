@@ -95,14 +95,14 @@ function buildClearing(scene) {
     part('cyl', [0.75, 0.9, 0.7, 14], 0x6a4226, [0, 0.35, 0]),
     part('cyl', [0.7, 0.7, 0.04, 14], 0xd8aa72, [0, 0.71, 0]),
   ]));
-  for (const [x, z, s, tone] of [[-5, 4, 1.4, 0], [5.5, 3, 1.6, 2], [-8, -2, 1.3, 1], [8, -3, 1.2, 3], [0, 9, 1.8, 1]]) {
+  for (const [x, z, s, tone] of [[-5.5, -1, 1.4, 0], [6.5, -2, 1.6, 2], [-9, -6, 1.3, 1], [9, -7, 1.2, 3], [1.5, -9, 1.8, 1]]) {
     const tree = autumnTree(s, tone);
     tree.position.set(x, 0, z);
     clearing.add(tree);
   }
   const sign = signpost(['FREE AS', 'A BIRD!'], '#3a6a2a', 3.0);
-  sign.position.set(-3.2, 0, 1.5);
-  sign.rotation.y = Math.PI + 0.5;
+  sign.position.set(-1.6, 0, -2.6);
+  sign.rotation.y = Math.PI + 0.15;
   clearing.add(sign);
   inkOutline(clearing, 0.03);
   shadowed(clearing, true, true);
@@ -110,10 +110,10 @@ function buildClearing(scene) {
   batchStatic(clearing);
 
   const friends = [createTurkeyModel(), createTurkeyModel()];
-  friends[0].root.position.set(CLEARING.x + 2.2, 0, CLEARING.z + 1.6);
-  friends[0].root.rotation.y = Math.PI + 0.6;
-  friends[1].root.position.set(CLEARING.x - 1.9, 0, CLEARING.z + 2.4);
-  friends[1].root.rotation.y = Math.PI - 0.5;
+  friends[0].root.position.set(CLEARING.x + 2.0, 0, CLEARING.z + 0.8);
+  friends[0].root.rotation.y = -0.5;
+  friends[1].root.position.set(CLEARING.x - 2.1, 0, CLEARING.z + 0.6);
+  friends[1].root.rotation.y = 0.5;
   friends.forEach((friend) => {
     friend.root.scale.setScalar(0.85);
     scene.add(friend.root);
@@ -174,15 +174,16 @@ export function createDioramas(scene) {
     const tomRoot = run.turkey.model.root;
     tomRoot.visible = true;
     tomRoot.position.set(CLEARING.x, 0.72, CLEARING.z);
-    tomRoot.rotation.y = Math.PI + 0.2;
+    tomRoot.rotation.y = 0.15;
+    tomRoot.scale.setScalar(1.1);
     run.turkey.model.pose({ time, mode: 'victory' });
     friends.forEach((friend, i) => friend.pose({ time: time + i * 0.4, mode: 'victory' }));
     const farmerRoot = run.farmerAgent.model.root;
-    farmerRoot.position.set(CLEARING.x + 3, 0, CLEARING.z - 13);
-    farmerRoot.rotation.set(0, 0.3, 0);
+    farmerRoot.position.set(CLEARING.x + 4.5, 0, CLEARING.z - 12);
+    farmerRoot.rotation.set(0, 0.6, 0);
     run.farmerAgent.model.pose({ time, mode: 'stunned' });
     quietFarmer(run);
-    rig.setShot([CLEARING.x - 1.2, 2.4, CLEARING.z + 7.5], [CLEARING.x + 2.4, 1.3, CLEARING.z - 2], 52);
+    rig.setShot([CLEARING.x + 0.6, 2.3, CLEARING.z + 7.8], [CLEARING.x + 3.0, 1.5, CLEARING.z - 2], 48);
     atmosphere(CLEARING.x, FREEDOM_Z + 20);
   }
 

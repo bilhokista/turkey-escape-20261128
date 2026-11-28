@@ -55,7 +55,7 @@ export const FARMER = {
   throwMin: 7,
   throwMax: 18,
   throwWindup: 0.55,
-  throwCooldown: 3.8,
+  throwCooldown: 4.6,
   /** Tom is above the grab when his feet are this high: a jump over the lunge is a leapfrog. */
   leapfrogHeight: 0.85,
 };

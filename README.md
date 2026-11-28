@@ -50,7 +50,7 @@ node serve.ts
 
 Then open http://localhost:8080 in desktop Chrome. The game is the plain static files in `game/` (ES modules plus a vendored three.js r170 build), with no build step and no network requests.
 
-`?shot=play|stealth|title|caught|escaped&seed=1` stages a moment of the real game for a screenshot. `node tools/take-screenshots.cjs` renders the four screenshots listed in `shots.json` with headless Chromium, and `node tools/play-test.cjs` plays a run with simulated keys. Both need Playwright; set `PLAYWRIGHT_PATH` if it is not installed locally.
+`?shot=play|stealth|title|caught|escaped&seed=1` stages a moment of the real game for a screenshot. `node tools/take-screenshots.cjs` renders the four screenshots listed in `shots.json` with headless Chromium. `node tools/play-test.cjs` plays a run with simulated keys, and `node tools/soak-test.cjs` lets a simple bot play whole runs on several seeds and reports how each one ended. All three need Playwright; set `PLAYWRIGHT_PATH` if it is not installed locally.
 
 ## How it is built
 

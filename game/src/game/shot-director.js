@@ -64,8 +64,8 @@ function stageStealth(ctx) {
   Object.assign(game.scoring.state, { score: 2140, multiplier: 1, corn: 6 });
   const bale = level.hideSpots.find((spot) => spot.z > 18 && spot.z < 24);
   placeTom(game, bale.x, bale.z, { hidden: true, hideSpot: bale, stamina: 100, facing: Math.PI * 0.85 });
-  const fx = bale.x - 4.4;
-  const fz = bale.z + 6.4;
+  const fx = bale.x - 3.6;
+  const fz = bale.z + 4.6;
   const gaze = Math.atan2(bale.x - fx, bale.z - fz) - 0.3;
   placeFarmer(game, fx, fz, 'SEARCHING', { speed: 0, facing: gaze, look: 0, suspicion: 0.62, pause: 1 });
   game.farmerAgent.render(time);
@@ -74,7 +74,7 @@ function stageStealth(ctx) {
   game.render();
   // render() poses the farmer by state; keep his gaze pinned on the bale.
   game.farmerAgent.cone.set(game.farmer.x, game.farmer.z, game.farmer.facing, STAGES[0].viewRange, 'SEARCHING', 0.62);
-  rig.snap(bale.x, bale.z - 1.5, null);
+  rig.snap(bale.x - 0.8, bale.z - 0.6, null);
   hud.update(hudViewOf(game, STAGED_BEST));
   hud.popup('HE LOST SIGHT OF YOU', 0, 'info');
   hud.tick(0.4);

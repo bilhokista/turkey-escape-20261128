@@ -171,11 +171,11 @@ export function createTurkeyModel() {
       // Head first into cover, tail fan left sticking out: the oldest hiding gag on the farm.
       neck.visible = false;
       head.visible = false;
-      legL.rotation.x = -0.3;
-      legR.rotation.x = -0.3;
+      legL.visible = false;
+      legR.visible = false;
       body.rotation.x = 0.45;
-      body.position.set(0, -0.2, 0.15);
-      tail.rotation.x = -0.95 + Math.sin(t * 2.3) * 0.06;
+      body.position.set(0, -0.25, 0.15);
+      tail.rotation.x = -0.75 + Math.sin(t * 2.3) * 0.06;
       tail.rotation.z = Math.sin(t * 1.7) * 0.1;
       tail.scale.set(1.15, 1.15, 1);
       wingL.rotation.z = -0.3;

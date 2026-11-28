@@ -4,6 +4,8 @@
 //   play     - the kitchen chase: Tom dashes past an oven blast, a carving knife skids at him,
 //              Farmer Grubb is right behind, the full HUD and a bonus popup.
 //   stealth  - the farmyard: Tom hidden in a hay bale while the farmer searches with his cone.
+//   barn     - inside the barn: a barrel bowls across as the farmer patrols the stalls.
+//   woods    - the final dash: the farmer chasing Tom between the trees toward the freedom sign.
 //   title    - the title screen outside the barn.
 //   caught   - the CAUGHT! end screen at the dinner table.
 //   escaped  - the ESCAPED! end screen in the woods.
@@ -81,6 +83,32 @@ function stageStealth(ctx) {
   return { focus: [bale.x, bale.z] };
 }
 
+/** A plain moment of play at z with the farmer in `state` a few metres away (barn and woods). */
+function stageRunAt(ctx, z, stageIndex, farmerAt, state, popupText) {
+  const { game, hud, rig } = ctx;
+  const time = 4.2;
+  game.run.time = time;
+  game.run.stageIndex = stageIndex;
+  game.run.elapsed = 40 + stageIndex * 25;
+  game.run.lives = 2;
+  Object.assign(game.scoring.state, { score: 5200 + stageIndex * 6100, multiplier: 2, corn: 9 + stageIndex * 6 });
+  placeTom(game, 0.8, z, { vz: 7.2, stamina: 70, facing: 0.1 });
+  placeFarmer(game, farmerAt[0], farmerAt[1], state, { speed: state === 'CHASING' ? 7.7 : 3.2, facing: state === 'CHASING' ? 0.1 : Math.PI - 0.4, suspicion: 0.4 });
+  // Let the hazards run for a moment so the scene has something rolling in it.
+  const still = { moveX: 0, moveY: 0, dash: false, flapHeld: false, jump: false, hide: false };
+  for (let i = 0; i < 90; i += 1) {
+    game.rollers.update(1 / 60, game.tom, quiet);
+    game.chickens.update(1 / 60, time + i / 60, game.tom, quiet);
+  }
+  game.turkey.update(0, still, ctx.level, quiet);
+  game.render();
+  rig.snap(game.tom.x, game.tom.z, state === 'CHASING' ? game.farmer.z : null);
+  hud.update(hudViewOf(game, STAGED_BEST));
+  if (popupText) hud.popup(popupText, 0, 'info');
+  hud.tick(0.3);
+  return { focus: [game.tom.x, game.tom.z] };
+}
+
 function endSummary(result) {
   const escaped = result === 'escaped';
   const score = escaped ? 31480 : 14220;
@@ -117,6 +145,15 @@ export function stageShot(name, ctx) {
     case 'stealth': {
       screens.hideAll();
       const { focus } = stageStealth(ctx);
+      atmosphere(focus[0], focus[1]);
+      return 'play';
+    }
+    case 'barn':
+    case 'woods': {
+      screens.hideAll();
+      const { focus } = name === 'barn'
+        ? stageRunAt(ctx, 258, 1, [-3, 276], 'PATROL', null)
+        : stageRunAt(ctx, 566, 3, [-1.5, 560], 'CHASING', 'FREEDOM IS 22 M AWAY!');
       atmosphere(focus[0], focus[1]);
       return 'play';
     }

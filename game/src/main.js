@@ -2,7 +2,7 @@
 // sound, then moves between four screens: title, play, pause and end (caught or escaped). The world
 // advances in fixed 1/60 s steps; each step's events become popups, sounds and shakes.
 //
-// ?seed=N fixes the farmer's choices. ?shot=play|stealth|title|caught|escaped stages that moment
+// ?seed=N fixes the farmer's choices. ?shot=play|stealth|barn|woods|title|caught|escaped stages that moment
 // with the real game objects, renders it and sets window.__shotReady for a screenshot.
 import { createEscapeRun } from './game/escape-run.js';
 import { stageShot } from './game/shot-director.js';

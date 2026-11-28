@@ -127,8 +127,7 @@ export function createHud(root) {
       p.age += dt;
       const t = p.age;
       const scale = t < 0.12 ? 0.6 + (t / 0.12) * 0.55 : t < 0.25 ? 1.15 - ((t - 0.12) / 0.13) * 0.15 : 1;
-      const rise = Math.max(0, t - 0.6) * 40;
-      p.node.style.transform = `translate(-50%, ${-rise}px) scale(${scale.toFixed(3)})`;
+      p.node.style.transform = `translate(-50%, 0) scale(${scale.toFixed(3)})`;
       p.node.style.opacity = String(Math.max(0, Math.min(1, 1.9 - t)));
       if (t > 1.9) {
         p.node.remove();

@@ -2,16 +2,16 @@
 // the feathers (lives), the score and the two ways it ends: CAUGHT (dinner) or ESCAPED (freedom).
 // It applies the rules to what the actors report and queues what the player should see and hear
 // (popups, stings, banners) in `events`, which the main loop hands to the HUD and the sound.
-import { FARMER, LIVES, SCORE, TURKEY } from '../core/config.js';
-import { flatDistance } from '../core/collision.js';
-import { FREEDOM_Z, START_Z, STAGES, stageIndexAt } from '../world/stages.js';
-import { createTurkey } from '../actors/turkey-controller.js';
 import { createFarmer } from '../actors/farmer-ai.js';
+import { createTurkey } from '../actors/turkey-controller.js';
 import { createOvens } from '../hazards/oven-hazard.js';
 import { createKnives } from '../hazards/knife-hazard.js';
 import { createRollers } from '../hazards/rolling-hazard.js';
 import { createChickens } from '../hazards/chicken-flock.js';
 import { createScoring } from './scoring.js';
+import { FREEDOM_Z, START_Z, STAGES, stageIndexAt } from '../world/stages.js';
+import { FARMER, LIVES, SCORE, TURKEY } from '../core/config.js';
+import { flatDistance } from '../core/collision.js';
 
 const HIT_WORDS = {
   oven: 'ROASTED!',

@@ -8,7 +8,7 @@
 //
 // Play locally with `node serve.ts` and open http://localhost:8080.
 
-import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -40,19 +40,26 @@ function checkInputs(): string[] {
   return problems;
 }
 
-/** Copy the game and its screenshots into `dir`. */
+/**
+ * Copy the game and its screenshots into `dir`. Earlier copies are removed first, so a reused
+ * output directory never carries a file the repository no longer has into the dossier.
+ */
 function copyEntry(dir: string): void {
   mkdirSync(dir, { recursive: true });
+  for (const name of ['game', 'screenshots', 'dossier.json']) rmSync(join(dir, name), { recursive: true, force: true });
   cpSync(join(here, 'game'), join(dir, 'game'), { recursive: true });
   mkdirSync(join(dir, 'screenshots'), { recursive: true });
   cpSync(join(here, 'screenshots'), join(dir, 'screenshots'), { recursive: true });
 }
 
-/** Build and write dossier.json in `dir`; returns its size in bytes. */
-function writeDossier(dir: string): number {
-  const text = buildDossier(dir, CAPS);
-  writeFileSync(join(dir, 'dossier.json'), text);
-  return Buffer.byteLength(text);
+/** Build and write dossier.json in `dir`; returns its size and the Game block's summary lines. */
+function writeDossier(dir: string): { bytes: number; summary: string[] } {
+  const dossier = buildDossier(dir, CAPS);
+  writeFileSync(join(dir, 'dossier.json'), dossier);
+  const json = new TextDecoder().decode(dossier);
+  const body = (JSON.parse(json) as { text?: string }).text ?? '';
+  const summary = body.split('\n').filter((line) => /^(Source files|Vendored files|Totals):/.test(line));
+  return { bytes: Buffer.byteLength(json), summary };
 }
 
 function main(): void {
@@ -64,8 +71,9 @@ function main(): void {
   }
   copyEntry(out);
   try {
-    const bytes = writeDossier(out);
+    const { bytes, summary } = writeDossier(out);
     console.log(`main.ts: game/ and screenshots/ copied to ${out}, dossier.json written (${bytes} bytes)`);
+    for (const line of summary) console.log(`  ${line}`);
   } catch (err) {
     if (!(err instanceof DossierError)) throw err;
     // buildDossier stops at the first rule an entry breaks: its message names the file and the cap.
